@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>A S CLOTHING - Fashion Redefined</title>
+        <script src="https://cdn.tailwindcss.com"></script>
+        <style>
+            @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap");
+            body {
+                font-family: "Inter", sans-serif;
+                scroll-behavior: smooth;
+            }
+            .hero-gradient {
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            }
+            .accent-glow {
+                box-shadow: 0 0 30px rgba(102, 126, 234, 0.5);
+            }
+            .cart-enter {
+                animation: slideIn 0.3s ease-out;
+            }
+            @keyframes slideIn {
+                from {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+            }
+            .gradient-text {
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+            }
+            .card-hover {
+                transition: all 0.3s ease;
+            }
+            .card-hover:hover {
+                transform: translateY(-8px);
+            }
+        </style>
+    </head>
+    <body class="bg-gradient-to-br from-gray-900 via-purple-900 to-gray-900 text-gray-100">
+        <!-- Header -->
+        <header class="sticky top-0 z-50 bg-gray-900 border-b border-purple-500 border-opacity-30 backdrop-blur-lg bg-opacity-95">
+            <div class="container mx-auto px-4 py-5">
+                <div class="flex items-center justify-between">
+                    <div class="text-2xl md:text-3xl font-bold tracking-widest">
+                        A S <span class="gradient-text">CLOTHING</span>
+                    </div>
+                    <nav class="hidden md:flex space-x-8 text-sm font-medium">
+                        <a href="#" class="hover:text-pink-400 transition">Home</a>
+                        <a href="#shop" class="hover:text-pink-400 transition">Shop</a>
+                        <a href="#about" class="hover:text-pink-400 transition">About</a>
+                        <a href="#contact" class="hover:text-pink-400 transition">Contact</a>
+                    </nav>
+                    <div class="flex items-center space-x-6">
+                        <button class="hover:text-pink-400 transition">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                            </svg>
+                        </button>
+                        <button id="cartBtn" class="relative hover:text-pink-400 transition">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                            </svg>
+                            <span id="cartCount" class="absolute -top-2 -right-2 bg-gradient-to-r from-pink-500 to-purple-500 text-xs rounded-full w-5 h-5 flex items-center justify-center font-bold">0</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero-gradient py-28 md:py-40 relative overflow-hidden">
+            <div class="absolute inset-0 bg-black opacity-20"></div>
+            <div class="container mx-auto px-4 text-center relative z-10">
+                <h1 class="text-5xl md:text-7xl lg:text-8xl font-extrabold mb-6 leading-tight text-white drop-shadow-2xl">
+                    Fashion <span class="text-yellow-300">Redefined.</span>
+                </h1>
+                <p class="text-xl md:text-2xl text-white mb-12 max-w-2xl mx-auto font-light">
+                    Where style meets sophistication. Discover your perfect look.<br>
+                    WEAR WHAT YOU LOVE!!👗👖👔
+                </p>
+                <a href="#shop" class="inline-block bg-white text-purple-600 font-bold px-12 py-5 rounded-full transition transform hover:scale-110 accent-glow text-lg">
+                    Explore Collection
+                </a>
+            </div>
+        </section>
+
+        <!-- Product Section -->
+        <section id="shop" class="py-20 md:py-28">
+            <div class="container mx-auto px-4">
+                <div class="mb-16 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+                    <div>
+                        <h2 class="text-4xl font-bold mb-6 gradient-text">Our Collection</h2>
+                        <div class="flex flex-wrap gap-3 mb-4">
+                            <button class="filter-btn active bg-gradient-to-r from-purple-500 to-pink-500 text-white px-8 py-3 rounded-full text-sm font-bold transition transform hover:scale-105" data-category="all">
+                                All Items
+                            </button>
+                            <button class="filter-btn bg-gray-800 hover:bg-gradient-to-r hover:from-pink-500 hover:to-rose-500 px-8 py-3 rounded-full text-sm font-bold transition transform hover:scale-105" data-category="Women">
+                                Women
+                            </button>
+                            <button class="filter-btn bg-gray-800 hover:bg-gradient-to-r hover:from-blue-500 hover:to-cyan-500 px-8 py-3 rounded-full text-sm font-bold transition transform hover:scale-105" data-category="Men">
+                                Men
+                            </button>
+                            <button class="filter-btn bg-gray-800 hover:bg-gradient-to-r hover:from-yellow-500 hover:to-orange-500 px-8 py-3 rounded-full text-sm font-bold transition transform hover:scale-105" data-category="Kids">
+                                Kids
+                            </button>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm text-gray-300 mb-3 font-semibold">Sort by Price</label>
+                        <select id="sortSelect" class="bg-gray-800 border-2 border-purple-500 rounded-xl px-6 py-3 text-sm focus:outline-none focus:border-pink-500 transition">
+                            <option value="default">Default</option>
+                            <option value="low-high">Price: Low to High</option>
+                            <option value="high-low">Price: High to Low</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Product Grid -->
+                <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                    <!-- Products will be inserted here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-20 bg-gradient-to-r from-purple-900 via-pink-900 to-purple-900 relative">
+            <div class="absolute inset-0 bg-black opacity-30"></div>
+            <div class="container mx-auto px-4 max-w-6xl relative z-10">
+                <h2 class="text-4xl md:text-5xl font-bold mb-8 text-center text-white">About A S Clothing</h2>
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div class="space-y-6 text-lg">
+                        <p class="text-gray-200 leading-relaxed">
+                            <B>👕 About AS Clothing: More Than Just a Brand</BR></B>
+                            <B>The Vision Behind AS: Authenticity and Style</BR></B>
+                        </p>
+                        <p class="text-gray-200 leading-relaxed">
+                           Welcome to AS Clothing, where every thread is woven with a commitment to authenticity, quality, and a style that speaks volumes without saying a word.</br>
+                        </p>
+                        <p class="text-gray-200 leading-relaxed">
+                            This brand is the brainchild of Aryan Singh (A.S.), an enthusiast and designer who believes that clothing is the most immediate form of self-expression. AS Clothing was born from a simple idea: that fashion should be a seamless fusion of contemporary trends and timeless comfort, designed for the individual who confidently charts their own course.</BR></br>
+
+                            "AS Clothing is about empowering you to wear your personality. It's the armor you choose for the day, designed to be both comfortable and commanding." – Aryan Singh, Founder.</br>
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-gray-900 bg-opacity-80 rounded-xl p-6 border-2 border-pink-500 border-opacity-30 text-center">
+                            <div class="text-4xl font-bold text-yellow-300 mb-2">500+</div>
+                            <div class="text-gray-300">Products</div>
+                        </div>
+                        <div class="bg-gray-900 bg-opacity-80 rounded-xl p-6 border-2 border-pink-500 border-opacity-30 text-center">
+                            <div class="text-4xl font-bold text-yellow-300 mb-2">5K+</div>
+                            <div class="text-gray-300">Happy Customers</div>
+                        </div>
+                        <div class="bg-gray-900 bg-opacity-80 rounded-xl p-6 border-2 border-pink-500 border-opacity-30 text-center">
+                            <div class="text-4xl font-bold text-yellow-300 mb-2">100+</div>
+                            <div class="text-gray-300">Brands</div>
+                        </div>
+                        <div class="bg-gray-900 bg-opacity-80 rounded-xl p-6 border-2 border-pink-500 border-opacity-30 text-center">
+                            <div class="text-4xl font-bold text-yellow-300 mb-2">4.9★</div>
+                            <div class="text-gray-300">Rating</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-20 bg-gradient-to-br from-gray-900 via-purple-900 to-gray-900">
+            <div class="container mx-auto px-4 max-w-6xl">
+                <h2 class="text-4xl md:text-5xl font-bold mb-12 text-center gradient-text">Get In Touch</h2>
+                <div class="grid md:grid-cols-2 gap-12">
+                    <div class="bg-gray-800 bg-opacity-60 rounded-2xl p-8 border-2 border-purple-500 border-opacity-30">
+                        <h3 class="text-2xl font-bold mb-6 text-white">Send Us a Message</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm text-gray-300 mb-2 font-semibold">Name</label>
+                                <input type="text" class="w-full bg-gray-900 border-2 border-gray-700 rounded-xl px-4 py-3 focus:outline-none focus:border-pink-500 transition" placeholder="A S C LO TH I NG >
+                            </div>
+                            <div>
+                                <label class="block text-sm text-gray-300 mb-2 font-semibold">Email</label>
+                                <input type="email" class="w-full bg-gray-900 border-2 border-gray-700 rounded-xl px-4 py-3 focus:outline-none focus:border-pink-500 transition" placeholder="as_clothing@email.com">
+                            </div>
+                            <div>
+                                <label class="block text-sm text-gray-300 mb-2 font-semibold">Phone</label>
+                                <input type="tel" class="w-full bg-gray-900 border-2 border-gray-700 rounded-xl px-4 py-3 focus:outline-none focus:border-pink-500 transition" placeholder="+91 1145255645">
+                            </div>
+                            <div>
+                                <label class="block text-sm text-gray-300 mb-2 font-semibold">Message</label>
+                                <textarea rows="4" class="w-full bg-gray-900 border-2 border-gray-700 rounded-xl px-4 py-3 focus:outline-none focus:border-pink-500 transition" placeholder="How can we help you?"></textarea>
+                            </div>
+                            <button class="w-full bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white font-bold py-4 rounded-xl transition transform hover:scale-105">
+                                Send Message
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="space-y-8">
+                        <div class="bg-gray-800 bg-opacity-60 rounded-2xl p-6 border-2 border-purple-500 border-opacity-30">
+                            <div class="flex items-start space-x-4">
+                                <div class="bg-gradient-to-r from-purple-500 to-pink-500 p-3 rounded-lg">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="text-xl font-bold mb-2 text-white">Visit Our Store</h4>
+                                    <p class="text-gray-300">Noida sector 23, Style District</p>
+                                    <p class="text-gray-300">Noida, NY 10001</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-gray-800 bg-opacity-60 rounded-2xl p-6 border-2 border-purple-500 border-opacity-30">
+                            <div class="flex items-start space-x-4">
+                                <div class="bg-gradient-to-r from-purple-500 to-pink-500 p-3 rounded-lg">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="text-xl font-bold mb-2 text-white">Email Us</h4>
+                                    <p class="text-gray-300">support@asclothing.com</p>
+                                    <p class="text-gray-300">sales@asclothing.com</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-gray-800 bg-opacity-60 rounded-2xl p-6 border-2 border-purple-500 border-opacity-30">
+                            <div class="flex items-start space-x-4">
+                                <div class="bg-gradient-to-r from-purple-500 to-pink-500 p-3 rounded-lg">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="text-xl font-bold mb-2 text-white">Call Us</h4>
+                                    <p class="text-gray-300">+91 2541369875</p>
+                                    <p class="text-gray-300">Mon-Fri: 9AM - 8PM IST</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-gray-800 bg-opacity-60 rounded-2xl p-6 border-2 border-purple-500 border-opacity-30">
+                            <h4 class="text-xl font-bold mb-4 text-white">Follow Us</h4>
+                            <div class="flex space-x-4">
+                                <a href="#" class="bg-gradient-to-r from-purple-500 to-pink-500 p-3 rounded-lg hover:scale-110 transition">
+                                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073z"></path>
+                                    </svg>
+                                </a>
+                                <a href="#" class="bg-gradient-to-r from-purple-500 to-pink-500 p-3 rounded-lg hover:scale-110 transition">
+                                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"></path>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-black py-16">
+            <div class="container mx-auto px-4 text-center">
+                <div class="gradient-text text-3xl font-bold mb-4">A S C L O T H I N G</div>
+                <p class="text-gray-400 mb-6">Where Fashion Meets Innovation</p>
+                <div class="flex justify-center space-x-6 mb-8">
+                    <a href="#" class="text-gray-400 hover:text-pink-400 transition">Instagram</a>
+                    <a href="#" class="text-gray-400 hover:text-pink-400 transition">TikTok</a>
+                    <a href="#" class="text-gray-400 hover:text-pink-400 transition">Pinterest</a>
+                    <a href="#" class="text-gray-400 hover:text-pink-400 transition">Twitter</a>
+                </div>
+                <p class="text-sm text-gray-500">&copy; 2025 AS CLOTHING. Fashion Redefined.</p>
+            </div>
+        </footer>
+
+        <!-- Cart Modal -->
+        <div id="cartModal" class="fixed inset-0 bg-black bg-opacity-80 z-50 hidden">
+            <div class="cart-enter absolute right-0 top-0 h-full w-full md:w-96 bg-gradient-to-b from-gray-900 to-purple-900 shadow-2xl overflow-y-auto border-l-4 border-pink-500">
+                <div class="p-6">
+                    <div class="flex justify-between items-center mb-8">
+                        <h2 class="text-3xl font-bold gradient-text">Your Bag</h2>
+                        <button id="closeCart" class="text-gray-400 hover:text-pink-400 transition">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <div id="cartItems" class="space-y-5 mb-32"></div>
+                    <div class="fixed bottom-0 right-0 w-full md:w-96 bg-gradient-to-r from-purple-900 to-pink-900 border-t-2 border-yellow-400 p-6">
+                        <div class="flex justify-between items-center mb-5 text-2xl">
+                            <span class="font-bold">Total:</span>
+                            <span id="cartTotal" class="font-extrabold text-yellow-300">$0.00</span>
+                        </div>
+                        <button class="w-full bg-gradient-to-r from-yellow-400 to-orange-500 hover:from-yellow-500 hover:to-orange-600 text-gray-900 font-bold py-4 rounded-xl transition transform hover:scale-105 text-lg">
+                            Checkout Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            const products = [
+                // WOMEN'S COLLECTION
+                { id: 1, name: "Velvet Dreams Dress", price: 129.99, category: "Women", color: "Royal Purple", size: "M", imageUrl: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=400&h=500&fit=crop" },
+                { id: 2, name: "Silk Evening Gown", price: 299.99, category: "Women", color: "Emerald Green", size: "S", imageUrl: "https://images.unsplash.com/photo-1566174053879-31528523f8ae?w=400&h=500&fit=crop" },
+                { id: 3, name: "Sunset Crop Top", price: 49.99, category: "Women", color: "Coral Pink", size: "S", imageUrl: "https://images.unsplash.com/photo-1594633313593-bab3825d0caf?w=400&h=500&fit=crop" },
+                { id: 4, name: "High-Waist Power Jeans", price: 89.99, category: "Women", color: "Deep Indigo", size: "M", imageUrl: "https://images.unsplash.com/photo-1542272604-787c3835535d?w=400&h=500&fit=crop" },
+                { id: 5, name: "Luxury Cashmere Coat", price: 399.99, category: "Women", color: "Camel Beige", size: "M", imageUrl: "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=400&h=500&fit=crop" },
+                { id: 6, name: "Silk Statement Scarf", price: 79.99, category: "Women", color: "Emerald Green", size: "One Size", imageUrl: "https://images.unsplash.com/photo-1601924287379-79f5382c5f44?w=400&h=500&fit=crop" },
+                { id: 7, name: "Leather Mini Skirt", price: 119.99, category: "Women", color: "Crimson Red", size: "S", imageUrl: "https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?w=400&h=500&fit=crop" },
+                { id: 8, name: "Sequin Party Blazer", price: 249.99, category: "Women", color: "Silver Shimmer", size: "M", imageUrl: "https://images.unsplash.com/photo-1591369822096-ffd140ec948f?w=400&h=500&fit=crop" },
+                { id: 9, name: "Satin Wide-Leg Pants", price: 99.99, category: "Women", color: "Champagne Gold", size: "M", imageUrl: "https://images.unsplash.com/photo-1624206112918-f140f087f9b5?w=400&h=500&fit=crop" },
+                { id: 10, name: "Oversized Knit Sweater", price: 89.99, category: "Women", color: "Powder Blue", size: "L", imageUrl: "https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=400&h=500&fit=crop" },
+                { id: 11, name: "Designer Crossbody Bag", price: 159.99, category: "Women", color: "Rose Gold", size: "One Size", imageUrl: "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=400&h=500&fit=crop" },
+                { id: 12, name: "Boho Maxi Skirt", price: 79.99, category: "Women", color: "Sunset Orange", size: "M", imageUrl: "https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?w=400&h=500&fit=crop" },
+                { id: 13, name: "Floral Print Blouse", price: 69.99, category: "Women", color: "Garden Floral", size: "S", imageUrl: "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=400&h=500&fit=crop" },
+                { id: 14, name: "Denim Jacket Classic", price: 109.99, category: "Women", color: "Light Wash", size: "M", imageUrl: "https://images.unsplash.com/photo-1543076659-9380cdf10613?w=400&h=500&fit=crop" },
+                
+                // MEN'S COLLECTION
+                { id: 15, name: "Urban Chic Bomber", price: 189.99, category: "Men", color: "Midnight Black", size: "L", imageUrl: "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=400&h=500&fit=crop" },
+                { id: 16, name: "Classic Oxford Shirt", price: 79.99, category: "Men", color: "Crisp White", size: "L", imageUrl: "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=400&h=500&fit=crop" },
+                { id: 17, name: "Slim Fit Chinos", price: 89.99, category: "Men", color: "Navy Blue", size: "32", imageUrl: "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=400&h=500&fit=crop" },
+                { id: 18, name: "Leather Biker Jacket", price: 349.99, category: "Men", color: "Classic Black", size: "L", imageUrl: "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=400&h=500&fit=crop" },
+                { id: 19, name: "Graphic Print Tee", price: 39.99, category: "Men", color: "Charcoal Grey", size: "M", imageUrl: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&h=500&fit=crop" },
+                { id: 20, name: "Wool Blend Overcoat", price: 279.99, category: "Men", color: "Charcoal", size: "L", imageUrl: "https://images.unsplash.com/photo-1539533113208-f6df8cc8b543?w=400&h=500&fit=crop" },
+                { id: 21, name: "Raw Denim Jeans", price: 119.99, category: "Men", color: "Dark Indigo", size: "32", imageUrl: "https://images.unsplash.com/photo-1542272604-787c3835535d?w=400&h=500&fit=crop" },
+                { id: 22, name: "Cotton Polo Shirt", price: 59.99, category: "Men", color: "Forest Green", size: "L", imageUrl: "https://images.unsplash.com/photo-1586790170083-2f9ceadc732d?w=400&h=500&fit=crop" },
+                { id: 23, name: "Sports Track Pants", price: 69.99, category: "Men", color: "Athletic Grey", size: "M", imageUrl: "https://images.unsplash.com/photo-1552902865-b72c031ac5ea?w=400&h=500&fit=crop" },
+                { id: 24, name: "Leather Belt Classic", price: 49.99, category: "Men", color: "Brown", size: "34", imageUrl: "https://images.unsplash.com/photo-1624222247344-550fb60583b8?w=400&h=500&fit=crop" },
+                { id: 25, name: "Flannel Check Shirt", price: 74.99, category: "Men", color: "Red Check", size: "L", imageUrl: "https://images.unsplash.com/photo-1598032895397-e5e8b119e8a8?w=400&h=500&fit=crop" },
+                { id: 26, name: "Designer Watch", price: 199.99, category: "Men", color: "Silver", size: "One Size", imageUrl: "https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=400&h=500&fit=crop" },
+                
+                // KIDS' COLLECTION
+                { id: 27, name: "Rainbow Hoodie", price: 44.99, category: "Kids", color: "Multi Rainbow", size: "8Y", imageUrl: "https://images.unsplash.com/photo-1622290291468-a28f7a7e8f05?w=400&h=500&fit=crop" },
+                { id: 28, name: "Denim Overalls", price: 54.99, category: "Kids", color: "Classic Blue", size: "6Y", imageUrl: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=400&h=500&fit=crop" },
+                { id: 29, name: "Superhero Graphic Tee", price: 24.99, category: "Kids", color: "Red & Blue", size: "10Y", imageUrl: "https://images.unsplash.com/photo-1503944583220-79d8926ad5e2?w=400&h=500&fit=crop" },
+                { id: 30, name: "Sparkle Party Dress", price: 64.99, category: "Kids", color: "Pink Sparkle", size: "7Y", imageUrl: "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?w=400&h=500&fit=crop" },
+                { id: 31, name: "Warm Winter Jacket", price: 79.99, category: "Kids", color: "Bright Yellow", size: "9Y", imageUrl: "https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?w=400&h=500&fit=crop" },
+                { id: 32, name: "Cotton Cargo Shorts", price: 34.99, category: "Kids", color: "Khaki", size: "8Y", imageUrl: "https://images.unsplash.com/photo-1519689373023-dd07c7988603?w=400&h=500&fit=crop" },
+                { id: 33, name: "Fun Sneakers Set", price: 59.99, category: "Kids", color: "Neon Mix", size: "3Y", imageUrl: "https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=400&h=500&fit=crop" },
+                { id: 34, name: "Cozy Sweater", price: 39.99, category: "Kids", color: "Soft Grey", size: "7Y", imageUrl: "https://images.unsplash.com/photo-1519689373023-dd07c7988603?w=400&h=500&fit=crop" },
+                { id: 35, name: "Striped Polo Shirt", price: 29.99, category: "Kids", color: "Navy Stripe", size: "10Y", imageUrl: "https://images.unsplash.com/photo-1503944583220-79d8926ad5e2?w=400&h=500&fit=crop" },
+                { id: 36, name: "Backpack Adventure", price: 44.99, category: "Kids", color: "Blue Camo", size: "One Size", imageUrl: "https://images.unsplash.com/photo-1577655197620-704858b270ac?w=400&h=500&fit=crop" },
+                { id: 37, name: "Tutu Dance Skirt", price: 34.99, category: "Kids", color: "Ballet Pink", size: "6Y", imageUrl: "https://images.unsplash.com/photo-1519689373023-dd07c7988603?w=400&h=500&fit=crop" },
+                { id: 38, name: "Rain Boots Fun", price: 39.99, category: "Kids", color: "Red Dots", size: "12", imageUrl: "https://images.unsplash.com/photo-1449505278894-297fdb3edbc1?w=400&h=500&fit=crop" },
+            ];
+
+            let cart = [];
+            let currentFilter = "all";
+            let currentSort = "default";
+
+            function renderProducts() {
+                let filteredProducts = products.filter(p => currentFilter === "all" || p.category === currentFilter);
+
+                if (currentSort === "low-high") {
+                    filteredProducts.sort((a, b) => a.price - b.price);
+                } else if (currentSort === "high-low") {
+                    filteredProducts.sort((a, b) => b.price - a.price);
+                }
+
+                const grid = document.getElementById("productGrid");
+                grid.innerHTML = filteredProducts.map(product => `
+                    <div class="card-hover bg-gray-800 bg-opacity-60 rounded-2xl overflow-hidden border-2 border-transparent hover:border-pink-500 backdrop-blur">
+                        <div class="aspect-[4/5] bg-gradient-to-br from-purple-600 to-pink-600 overflow-hidden relative">
+                            <img src="${product.imageUrl}" alt="${product.name}" class="w-full h-full object-cover">
+                            <div class="absolute top-4 right-4 bg-yellow-400 text-gray-900 px-3 py-1 rounded-full text-xs font-bold">
+                                ${product.category}
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2 text-white">${product.name}</h3>
+                            <div class="flex justify-between items-center mb-3">
+                                <p class="text-gray-300 text-sm font-semibold">${product.color}</p>
+                                <p class="text-gray-400 text-sm">Size: ${product.size}</p>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-pink-500">${product.price.toFixed(2)}</span>
+                                <button onclick="addToCart(${product.id})" class="bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white px-6 py-3 rounded-xl text-sm font-bold transition transform hover:scale-105">
+                                    Add to Bag
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `).join("");
+            }
+
+            document.querySelectorAll(".filter-btn").forEach(btn => {
+                btn.addEventListener("click", e => {
+                    document.querySelectorAll(".filter-btn").forEach(b => {
+                        b.classList.remove("active");
+                        b.style.background = "";
+                        b.classList.add("bg-gray-800");
+                    });
+                    e.target.classList.add("active");
+                    if (e.target.dataset.category === "all") {
+                        e.target.style.background = "linear-gradient(to right, rgb(168 85 247), rgb(236 72 153))";
+                    }
+                    e.target.classList.remove("bg-gray-800");
+                    currentFilter = e.target.dataset.category;
+                    renderProducts();
+                });
+            });
+
+            document.getElementById("sortSelect").addEventListener("change", e => {
+                currentSort = e.target.value;
+                renderProducts();
+            });
+
+            function addToCart(productId) {
+                const product = products.find(p => p.id === productId);
+                const existingItem = cart.find(item => item.id === productId);
+
+                if (existingItem) {
+                    existingItem.quantity++;
+                } else {
+                    cart.push({ ...product, quantity: 1 });
+                }
+
+                updateCartDisplay();
+            }
+
+            function updateCartDisplay() {
+                const cartCount = document.getElementById("cartCount");
+                const cartItems = document.getElementById("cartItems");
+                const cartTotal = document.getElementById("cartTotal");
+
+                const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+                cartCount.textContent = totalItems;
+
+                if (cart.length === 0) {
+                    cartItems.innerHTML = '<p class="text-gray-300 text-center py-16 text-lg">Your bag is empty</p>';
+                } else {
+                    cartItems.innerHTML = cart.map(item => `
+                        <div class="bg-gray-800 bg-opacity-80 rounded-xl p-4 border-2 border-purple-500 border-opacity-30">
+                            <div class="flex gap-4">
+                                <img src="${item.imageUrl}" alt="${item.name}" class="w-24 h-28 rounded-lg object-cover border-2 border-pink-500">
+                                <div class="flex-1">
+                                    <h3 class="font-bold mb-1 text-white">${item.name}</h3>
+                                    <p class="text-sm text-gray-300 mb-1">${item.color} • ${item.size}</p>
+                                    <p class="text-lg font-bold text-yellow-300 mb-3">${item.price.toFixed(2)}</p>
+                                    <div class="flex items-center gap-3">
+                                        <button onclick="decrementItem(${item.id})" class="w-8 h-8 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 rounded-lg flex items-center justify-center transition font-bold">-</button>
+                                        <span class="font-bold text-white">${item.quantity}</span>
+                                        <button onclick="incrementItem(${item.id})" class="w-8 h-8 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 rounded-lg flex items-center justify-center transition font-bold">+</button>
+                                        <button onclick="removeItem(${item.id})" class="ml-auto text-red-400 hover:text-red-300 transition">
+                                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `).join("");
+                }
+
+                const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+                cartTotal.textContent = `${total.toFixed(2)}`;
+            }
+
+            function incrementItem(productId) {
+                const item = cart.find(i => i.id === productId);
+                if (item) item.quantity++;
+                updateCartDisplay();
+            }
+
+            function decrementItem(productId) {
+                const item = cart.find(i => i.id === productId);
+                if (item && item.quantity > 1) {
+                    item.quantity--;
+                } else {
+                    removeItem(productId);
+                }
+                updateCartDisplay();
+            }
+
+            function removeItem(productId) {
+                cart = cart.filter(item => item.id !== productId);
+                updateCartDisplay();
+            }
+
+            const cartModal = document.getElementById("cartModal");
+            const cartBtn = document.getElementById("cartBtn");
+            const closeCart = document.getElementById("closeCart");
+
+            cartBtn.addEventListener("click", () => {
+                cartModal.classList.remove("hidden");
+            });
+
+            closeCart.addEventListener("click", () => {
+                cartModal.classList.add("hidden");
+            });
+
+            cartModal.addEventListener("click", e => {
+                if (e.target === cartModal) {
+                    cartModal.classList.add("hidden");
+                }
+            });
+
+            renderProducts();
+            updateCartDisplay();
+        </script>
+    </body>
+</html>
